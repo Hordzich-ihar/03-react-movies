@@ -1,6 +1,3 @@
-import type { SyntheticEvent as ReactFormEvent } from 'react'
-
-type FormSubmitEvent = ReactFormEvent<HTMLFormElement>
 import toast from 'react-hot-toast'
 import styles from './SearchBar.module.css'
 
@@ -9,9 +6,7 @@ export interface SearchBarProps {
 }
 
 const SearchBar = ({ onSubmit }: SearchBarProps) => {
-  const handleSubmit = (event: FormSubmitEvent) => {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+  const handleAction = (formData: FormData) => {
     const query = (formData.get('query') as string | null)?.trim() ?? ''
 
     if (!query) {
@@ -20,7 +15,6 @@ const SearchBar = ({ onSubmit }: SearchBarProps) => {
     }
 
     onSubmit(query)
-    event.currentTarget.reset()
   }
 
   return (
@@ -35,7 +29,7 @@ const SearchBar = ({ onSubmit }: SearchBarProps) => {
           Powered by TMDB
         </a>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} action={handleAction}>
           <input
             className={styles.input}
             type="text"
